@@ -8,7 +8,7 @@ app.use(express.static('public'));
 
 const MAX_RUNNING = 1;
 const MAX_QUEUE = 8;
-const MAX_CHAPTERS = 15;
+const MAX_CHAPTERS = 40;
 const PER_IP_DAILY = 2;
 
 const jobs = new Map();
