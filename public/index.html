@@ -1,1 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مكتب الحل — Qureo</title>
+<meta name="description" content="حل تلقائي لوحدات Qureo للبرمجة. مجانًا." />
+<style>
+  :root { --ink:#101010; --soft:#3d3d3d; --muted:#74736f; --line:#e2e1dc; --paper:#fbfaf7;
+          --accent:#1f5c46; --wash:#eef4f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-size:16px; line-height:1.65;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3 { margin:0; line-height:1.15; letter-spacing:-.02em; font-weight:600; }
+  p { margin:0; } a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+  nav { position:sticky; top:0; z-index:50; background:rgba(251,250,247,.9);
+        backdrop-filter:blur(12px); border-bottom:1px solid transparent; }
+  nav.stuck { border-bottom-color:var(--line); }
+  .nav-in { display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .brand { display:flex; gap:9px; align-items:center; font-weight:600; font-size:.95rem; text-decoration:none; }
+  .mark { width:22px; height:22px; border:1.5px solid var(--ink); border-radius:6px;
+          display:grid; place-items:center; font-size:11px; }
+  .nav a.lnk { font-size:.875rem; color:var(--soft); text-decoration:none; margin-inline-start:22px; }
+  .nav .cta { background:var(--ink); color:#fff; padding:8px 15px; border-radius:999px;
+              font-size:.83rem; text-decoration:none; margin-inline-start:14px; }
+  .hero { padding:76px 0 60px; }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:.73rem; letter-spacing:.08em;
+             text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+  .eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .hero h1 { font-size:clamp(2rem,7vw,3.3rem); max-width:17ch; margin-bottom:20px; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero p { max-width:52ch; color:var(--soft); margin-bottom:28px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 24px;
+         border-radius:999px; font-size:.94rem; font-weight:500; text-decoration:none; border:1px solid transparent;
+         cursor:pointer; font-family:inherit; }
+  .solid { background:var(--ink); color:#fff; }
+  .ghost { border-color:var(--line); color:var(--ink); background:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  section { padding:64px 0; }
+  .rule { border-top:1px solid var(--line); }
+  .label { font-size:.73rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  h2 { font-size:clamp(1.4rem,4.5vw,2rem); margin-bottom:12px; }
+  .head { max-width:46ch; margin-bottom:36px; }
+  .head p { color:var(--soft); }
+  .g2 { display:grid; gap:18px; grid-template-columns:1fr; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:26px 24px; }
+  .card h3 { font-size:1rem; margin-bottom:8px; }
+  .card p { color:var(--soft); font-size:.93rem; }
+  .tag { display:inline-block; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+         color:var(--accent); background:var(--wash); border-radius:4px; padding:4px 8px; margin-bottom:14px; }
+  .steps { display:grid; gap:24px; grid-template-columns:1fr; counter-reset:s; }
+  .step { counter-increment:s; }
+  .step::before { content:"0" counter(s); display:block; font-size:.73rem; font-weight:600;
+                  color:var(--accent); margin-bottom:10px; letter-spacing:.06em; }
+  .step h3 { font-size:.98rem; margin-bottom:6px; }
+  .step p { color:var(--soft); font-size:.93rem; }
+  .faq { border-top:1px solid var(--line); }
+  .fq { border-bottom:1px solid var(--line); }
+  .fq button { width:100%; background:none; border:0; padding:18px 34px 18px 0; text-align:right;
+               font-family:inherit; font-size:.97rem; font-weight:500; color:var(--ink); cursor:pointer; position:relative; }
+  .fq button::after { content:""; position:absolute; left:6px; top:50%; width:8px; height:8px;
+                      border-left:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink);
+                      transform:translateY(-70%) rotate(-45deg); transition:transform .2s; }
+  .fq button[aria-expanded="true"]::after { transform:translateY(-30%) rotate(135deg); }
+  .fa { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s; }
+  .fa > div { overflow:hidden; }
+  .fa p { color:var(--soft); font-size:.93rem; padding-bottom:20px; }
+  .fq.open .fa { grid-template-rows:1fr; }
+  form.shell { background:#fff; border:1px solid var(--line); border-radius:12px; padding:26px 22px; }
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-size:.8rem; font-weight:500; margin-bottom:6px; color:var(--soft); }
+  .field input { width:100%; padding:12px 13px; border:1px solid var(--line); border-radius:8px;
+                 background:var(--paper); font-family:inherit; font-size:.95rem; }
+  .field input:focus { outline:none; border-color:var(--ink); background:#fff; }
+  .two { display:grid; gap:12px; grid-template-columns:1fr; }
+  .note { background:var(--wash); border-radius:8px; padding:11px 13px; font-size:.8rem;
+          color:var(--muted); margin-bottom:20px; }
+  #log { margin-top:18px; background:#121516; color:#b9b9b4; border-radius:8px; padding:13px;
+         font-family:ui-monospace, monospace; font-size:.76rem; height:240px; overflow:auto;
+         white-space:pre-wrap; display:none; direction:ltr; text-align:left; }
+  #log.on { display:block; }
+  .ok { color:#6cc48f; } .bad { color:#e0736a; }
+  footer { border-top:1px solid var(--line); padding:34px 0 46px; font-size:.8rem; color:var(--muted); }
+  @media (min-width:700px) {
+    .g2 { grid-template-columns:1fr 1fr; }
+    .steps { grid-template-columns:repeat(3,1fr); gap:30px; }
+    .two { grid-template-columns:1fr 1fr; }
+    form.shell { padding:32px; }
+  }
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="mark">م</span> مكتب الحل</a>
+  <div>
+    <a class="lnk" href="#how">طريقة العمل</a>
+    <a class="lnk" href="#faq">أسئلة</a>
+    <a class="cta" href="#app">ابدأ</a>
+  </div>
+</div></nav>
 
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">Qureo · برمجة · مجانًا</span>
+    <h1>وحدات Qureo تُحل <em>بدونك</em>.</h1>
+    <p>أدخل بيانات حسابك، واختر الفصول. الأداة تدخل مكانك، تحل المهمة، تشغّل الكود، تتحقق من النتيجة، وتصلحه لحد ما يعدّي — فصل ورا فصل.</p>
+    <div class="row">
+      <a class="btn solid" href="#app">حل الآن</a>
+      <a class="btn ghost" href="#how">إزاي بيشتغل</a>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <p class="label">النطاق</p>
+        <h2>البرمجة فقط، حاليًا</h2>
+        <p>Qureo بالكامل: JavaScript و Python، بالترتيب اللي المنصة بتطلبه.</p>
+      </div>
+      <div class="g2">
+        <article class="card">
+          <span class="tag">Qureo</span>
+          <h3>حل المهام</h3>
+          <p>قراءة نص الدرس، كتابة الكود في المكان الصح، تشغيله، وقراءة المخرجات والأخطاء.</p>
+        </article>
+        <article class="card">
+          <span class="tag">تلقائي</span>
+          <h3>تصحيح ذاتي</h3>
+          <p>كل محاولة فاشلة تُقرأ ويُعاد تصحيحها. الكود الناجح يُحفظ، فالمهام المتكررة تتحل في ثواني.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">الخطوات</p>
+        <h2>ثلاث خطوات</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>أدخل البيانات</h3><p>اسم المستخدم وكلمة المرور ورقم الفصل اللي تبدأ منه. كلمة المرور مش بتتخزن.</p></div>
+        <div class="step"><h3>الأداة تشتغل</h3><p>تدخل حسابك وتكمل الفصول. تقدر تتابع اللوج لحظة بلحظة وتوقف في أي وقت.</p></div>
+        <div class="step"><h3>راجع وسلّم</h3><p>الحساب بتاعك طول الوقت. ادخل شوف الشغل وسلّمه بنفسك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head"><p class="label">أسئلة</p><h2>قبل ما تدخل كلمة المرور</h2></div>
+      <div class="faq">
+        <div class="fq"><button aria-expanded="false">آمن أدخل كلمة المرور؟</button>
+          <div class="fa"><div><p>الأفضل تغيّرها لكلمة مؤقتة قبل التشغيل وترجّعها بعدين. البيانات بتتبعت للسيرفر وبس، ومش بتتخزن.</p></div></div></div>
+        <div class="fq"><button aria-expanded="false">الشغل بيتم على حسابي إزاي؟</button>
+          <div class="fa"><div><p>مت浏览器 تلقائي بيدخل ويضغط زيك بالظبط. التقدّم يظهر في المنصة عند مدرسك.</p></div></div></div>
+        <div class="fq"><button aria-expanded="false">لو الشغل غلط؟</button>
+          <div class="fa"><div><p>الأداة بتتحقق من كل مهمة بنفسها قبل ما تكمّل، وبتحاول تصلح لحد ما تعدّي. لو فصل فشل بيظهر في اللوج.</p></div></div></div>
+        <div class="fq"><button aria-expanded="false">ليه طلبين في اليوم بس؟</button>
+          <div class="fa"><div><p>الخدمة مجانية وبتشغّل متصفح كامل لكل طلب. الحد بيحافظ عليها شغالة للكل.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="app">
+    <div class="wrap">
+      <div class="head"><p class="label">ابدأ</p><h2>بيانات الحساب</h2><p>ابدأ بفصل واحد للتجربة، وبعد ما يتعدّي زوّد العدد.</p></div>
+      <form class="shell" id="f">
+        <div class="note">استخدم كلمة مرور مؤقتة لو تحب. الطابور بيمشي طلب واحد في المرة.</div>
+        <div class="two">
+          <div class="field"><label for="u">اسم المستخدم</label><input id="u" autocomplete="username" /></div>
+          <div class="field"><label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="current-password" /></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="s">من الفصل</label><input id="s" type="number" value="1" min="1" inputmode="numeric" /></div>
+          <div class="field"><label for="n">عدد الفصول</label><input id="n" type="number" value="1" min="1" max="15" inputmode="numeric" /></div>
+        </div>
+        <div class="row">
+          <button class="btn solid" type="submit" style="flex:1">تشغيل</button>
+          <button class="btn ghost" type="button" id="stop">إيقاف</button>
+        </div>
+        <div id="log"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">مكتب الحل — أداة غير رسمية. مجانية بالكامل.</div></footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const stick = () => nav.classList.toggle('stuck', scrollY > 8);
+  stick(); addEventListener('scroll', stick, { passive: true });
+
+  document.querySelectorAll('.fq button').forEach((b) => b.addEventListener('click', () => {
+    const item = b.closest('.fq'), open = item.classList.contains('open');
+    document.querySelectorAll('.fq.open').forEach((i) => {
+      i.classList.remove('open');
+      i.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+    if (!open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  const logEl = document.getElementById('log');
+  let jobId = null;
+  const log = (m, cls) => {
+    const d = document.createElement('div');
+    d.textContent = m;
+    if (cls) d.className = cls;
+    logEl.append(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = document.getElementById('u').value.trim();
+    const p = document.getElementById('p').value;
+    if (!u || !p) { logEl.classList.add('on'); logEl.innerHTML = ''; return log('أدخل البيانات', 'bad'); }
+
+    logEl.classList.add('on'); logEl.innerHTML = '';
+    log('جاري الإرسال…');
+
+    const r = await fetch('/api/jobs', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p,
+        startChapter: +document.getElementById('s').value, chapters: +document.getElementById('n').value }),
+    });
+    const data = await r.json();
+    if (!r.ok) return log(data.error || 'فشل الطلب', 'bad');
+
+    jobId = data.id;
+    if (data.position > 1) log('في الطابور — مكانك ' + data.position);
+
+    const es = new EventSource('/api/jobs/' + jobId + '/stream');
+    es.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m === '__DONE__') { log('انتهى', 'ok'); es.close(); }
+      else if (m.startsWith('__ERROR__')) { log(m.slice(9), 'bad'); es.close(); }
+      else log(m);
+    };
+    es.onerror = () => es.close();
+  });
+
+  document.getElementById('stop').addEventListener('click', () => {
+    if (jobId) fetch('/api/jobs/' + jobId + '/stop', { method: 'POST' });
+  });
+</script>
+</body>
+</html>
